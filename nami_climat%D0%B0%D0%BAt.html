@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Арсенал Нами — Clima-Tact RP</title>
+<style>
+:root{--bg:#081522;--panel:#102438;--panel2:#142d43;--line:#28465e;--text:#edf6ff;--muted:#a9bfd0;--gold:#f2c66d;--cyan:#68d7e8;--red:#e77b72;--green:#80d6ad;--shadow:0 16px 40px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b4964 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#483c51 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:42px 22px 30px;text-align:center;border-bottom:1px solid #ffffff18;background:linear-gradient(180deg,#07111dcc,#07152288)}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:11px;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,62px);line-height:1.04;margin:12px 0}.hero p{max-width:680px;margin:12px auto;color:var(--muted)}.badge{display:inline-block;border:1px solid #d5b66c66;border-radius:99px;padding:5px 12px;color:var(--gold);font-size:12px}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 70px}.notice{background:#1b3348;border:1px solid var(--line);border-left:3px solid var(--gold);padding:13px 16px;border-radius:12px;color:#c5d6e3;font-size:13px;margin-bottom:22px}
+.toolbar{display:grid;grid-template-columns:1fr auto;gap:12px;margin:18px 0}.search{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#0b1c2b;color:var(--text);font-size:15px;outline:none}.search:focus{border-color:var(--cyan)}button,.tab{cursor:pointer;border:1px solid var(--line);background:#102438;color:var(--text);border-radius:11px;padding:10px 14px;font-weight:650}button:hover,.tab:hover{border-color:var(--cyan)}.tabs,.ranktabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tab.active{background:#24445b;border-color:var(--gold);color:#ffe2a0}.ranktab.active{background:#493b25;border-color:var(--gold);color:#ffe2a0}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:26px 0 12px}.sectionhead h2{font:26px Georgia,serif;margin:0}.sectionhead span{font-size:12px;color:var(--muted)}.rankintro{color:var(--muted);font-size:13px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#142c40,#0e2031);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow);min-height:180px;display:flex;flex-direction:column}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.rank{font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:7px;padding:4px 8px;background:#34495a;color:#eaf4fb}.rank.D{background:#314354}.rank.C{background:#254f64}.rank.B{background:#3e4c78}.rank.A{background:#59456f}.rank.S{background:#76552f}.rank.SS{background:#71413f}.name{font:20px Georgia,serif;margin:12px 0 6px}.desc{color:#c3d4e0;font-size:13px;margin:0 0 12px}.meta{margin-top:auto;padding-top:10px;border-top:1px solid #ffffff12;color:#8faabd;font-size:11px}.tag{display:inline-block;border:1px solid #ffffff20;border-radius:99px;padding:3px 8px;font-size:10px;color:#b9d5e5;margin:2px 3px 0 0}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.form{border:1px solid var(--line);border-radius:14px;padding:15px;background:#102438;cursor:pointer;text-align:left}.form.active{border-color:var(--gold);background:#1c3548}.form strong{display:block;font:18px Georgia,serif;margin-bottom:5px}.form small{color:var(--muted);line-height:1.4;display:block}.form .num{font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.footer{border-top:1px solid #ffffff18;margin-top:35px;padding-top:18px;color:#8faabd;font-size:12px}.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.forms{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.forms{grid-template-columns:1fr 1fr}.sectionhead{align-items:start;flex-direction:column}.wrap{padding-left:13px;padding-right:13px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">One Piece · Roleplay handbook</div><h1>АРСЕНАЛ НАМИ</h1><div class="badge">☁ CLIMA-TACT · WEATHER CONTROL ☁</div><p>Интерактивный справочник техник Нами. Выбирай поколение Климатакта, ранг и смотри, что умеет персонаж.</p></div></header>
+<main class="wrap">
+<div class="notice"><b>Правило RP:</b> ранги и уровни ниже — игровая адаптация, а не официальная система One Piece. Новая форма оружия открывает доступ к соответствующим техникам только после получения или улучшения Климатакта.</div>
+<div class="sectionhead"><h2>Поколение оружия</h2><span id="formCount">4 формы</span></div>
+<div class="forms" id="forms">
+<button class="form active" data-form="all"><span class="num">Все формы</span><strong>☁ Арсенал целиком</strong><small>Показать все техники и поколения оружия.</small></button>
+<button class="form" data-form="basic"><span class="num">I · Начальная</span><strong>Обычный Климатакт</strong><small>Три типа пузырей: тепло, холод и электричество.</small></button>
+<button class="form" data-form="perfect"><span class="num">II · Улучшенная</span><strong>Perfect Clima-Tact</strong><small>Дайалы и более точное создание погодных эффектов.</small></button>
+<button class="form" data-form="sorcery"><span class="num">III · Волшебная</span><strong>Sorcery Clima-Tact</strong><small>Облачные образования и сложные погодные явления.</small></button>
+<button class="form" data-form="zeus"><span class="num">IV · С Зевсом</span><strong>Grow Up / Zeus</strong><small>Живое грозовое облако и усиленные молнии.</small></button>
+</div>
+<div class="sectionhead"><h2>Фильтр по рангу</h2><span id="resultCount"></span></div>
+<div class="ranktabs" id="ranks"><button class="tab ranktab active" data-rank="all">Все ранги</button><button class="tab ranktab" data-rank="D">D · 1–25</button><button class="tab ranktab" data-rank="C">C · 25–75</button><button class="tab ranktab" data-rank="B">B · 75–150</button><button class="tab ranktab" data-rank="A">A · 150–300</button><button class="tab ranktab" data-rank="S">S · 300–500</button><button class="tab ranktab" data-rank="SS">SS · 500–750</button></div>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Поиск техники: молния, туман, мираж…"><button id="reset">Сбросить фильтры</button></div>
+<div class="sectionhead"><h2 id="listTitle">Техники и способности</h2><span>Нажми на фильтр, чтобы сузить список</span></div>
+<p class="rankintro" id="rankIntro">Техники отсортированы по игровому рангу. Некоторые названия и эффекты адаптированы для ролевой системы.</p>
+<div class="grid" id="cards"></div><div class="empty hidden" id="empty">Ничего не найдено. Попробуй изменить запрос или фильтры.</div>
+<div class="sectionhead"><h2>Базовые элементы</h2><span>Основа погодных комбинаций</span></div>
+<div class="grid">
+<article class="card"><div class="cardtop"><span class="tag">Тепло</span><span class="rank D">D</span></div><h3 class="name">Heat Ball</h3><p class="desc">Пользователь активирует тёплую часть Климатакта. Из неё выходят красные пузыри горячего воздуха, повышающие температуру небольшой области.</p><div class="meta">Красные пузыри · нагрев воздуха</div></article>
+<article class="card"><div class="cardtop"><span class="tag">Холод</span><span class="rank D">D</span></div><h3 class="name">Cool Ball</h3><p class="desc">Пользователь активирует холодную часть оружия. Голубые пузыри выпускают холодный воздух и понижают температуру вокруг.</p><div class="meta">Голубые пузыри · охлаждение</div></article>
+<article class="card"><div class="cardtop"><span class="tag">Электричество</span><span class="rank D">D</span></div><h3 class="name">Thunder Ball</h3><p class="desc">Пользователь выпускает жёлтые пузыри заряженного воздуха. При контакте они способны вызвать небольшой электрический разряд.</p><div class="meta">Жёлтые пузыри · заряд</div></article>
+</div>
+<div class="sectionhead"><h2>Правила баланса для RP</h2></div>
+<div class="grid">
+<article class="card"><h3 class="name">Подготовка</h3><p class="desc">Сильные погодные атаки требуют времени на создание облаков и накопление заряда, если описание конкретной техники не говорит обратного.</p></article>
+<article class="card"><h3 class="name">Площадь действия</h3><p class="desc">Чем больше область воздействия, тем сложнее управлять погодой точечно. Большая зона не означает автоматическое попадание по всем.</p></article>
+<article class="card"><h3 class="name">Зевс</h3><p class="desc">Зевс — отдельный компаньон, которого нужно получить в сюжете. У него есть собственное состояние и запас сил; он не бесконечный источник молний.</p></article>
+</div>
+<div class="footer">Справочник для фанатской ролевой игры по One Piece. Ранговая система, ограничения и часть описаний — игровая адаптация. Каноничность отдельных техник может различаться между мангой, аниме и игровыми материалами.</div>
+</main>
+<script>
+const techniques=[
+['Cyclone Tempo','C','basic','Создаёт поток воздуха при сочетании горячих и холодных пузырей. Поток может сбить противника с ног или отбросить его.','Контроль / отбрасывание'],
+['Mirage Tempo','C','basic','Изменяет температуру и плотность воздуха, создавая мираж. Противнику становится сложнее определить настоящее местоположение Нами.','Обман / уклонение'],
+['Fog Tempo','C','basic','Сочетает холодный и тёплый воздух, создавая туман. Скрывает перемещения и ограничивает видимость в области.','Маскировка / контроль'],
+['Tornado Tempo','C','basic','Специальная сборка Климатакта раскручивает противника и отбрасывает его. В этой версии эффект зависит от механизма оружия.','Захват / отбрасывание'],
+['Thunderbolt Tempo','B','basic','Создаёт условия для образования грозового облака, после чего выпускает молнию по выбранной цели.','Электричество / атака'],
+['Rain Tempo','B','basic','Выпускает влагу в воздух и помогает подготовить дождь или другие погодные комбинации.','Подготовка / погода'],
+['Sprinkler','B','basic','Нами вращается с Климатактом и разбрызгивает воду, увлажняя пространство вокруг.','Подготовка / зона'],
+['Fine Tempo','B','basic','Комедийный механизм Климатакта: при активации появляется голубь. Не боевая техника.','Трюк'],
+['Cloudy Tempo','B','basic','Комедийный механизм: из Климатакта появляется букет цветов. Не боевая техника.','Трюк'],
+['Thunder Tempo','B','basic','Комедийный механизм старого Климатакта с пружинной перчаткой. Не путать с настоящей атакой молнией.','Трюк'],
+['Cool Charge','B','perfect','Нами накапливает холод на конце улучшенного Климатакта. Используется для создания холодного потока и подготовки миражей.','Подготовка / холод'],
+['Thunder Charge','B','perfect','Нами накапливает электрический заряд на конце оружия. Заряженный Климатакт усиливает контактный удар.','Подготовка / электричество'],
+['Swing Arm','B','perfect','Заряженная часть Климатакта раскручивается вокруг соединения, превращая оружие в подобие электрического цепа.','Ближняя атака'],
+['Fata Morgana','A','perfect','Создаёт несколько иллюзорных копий Нами. Они повторяют движения оригинала, затрудняя выбор настоящей цели.','Мираж / обман'],
+['Dark Cloud Tempo','A','perfect','Создаёт плотное тёмное грозовое облако, которое накапливает электричество для последующих атак.','Подготовка / гроза'],
+['Thunderbolt Tempo — усиленный','A','perfect','Улучшенная версия грозовой атаки: облако становится мощнее, а молния может поразить несколько целей в области.','Электричество / зона'],
+['Thunder Lance Tempo','S','perfect','Направляет накопленный заряд из грозового облака через Климатакт в виде мощного удара молнии.','Электричество / сильная атака'],
+['Cyclone Burst','S','perfect','Создаёт мощный воздушный вихрь, который способен отбросить противников и рассеять облачные образования.','Ветер / контроль'],
+['Gust Sword','A','sorcery','На конце Климатакта формируется воздушный пузырь. При лопании он выпускает резкий поток воздуха, отбрасывающий цель.','Ветер / отбрасывание'],
+['Heat Egg','A','sorcery','Создаёт горячий пузырь. При соприкосновении он передаёт тепло поверхности и может причинить термический урон.','Тепло / атака'],
+['Thunder Trap','A','sorcery','Создаёт три грозовых облака вокруг области. Когда противник оказывается между ними, облака выпускают электрический разряд.','Ловушка / электричество'],
+['Black Ball: Raiun Rod','A','sorcery','Формирует цепочку тёмных грозовых облаков. Нами раскручивает её вокруг себя, поражая разрядами противников поблизости.','Зона / электричество'],
+['Milky Ball','A','sorcery','Создаёт шары из морских облаков и объединяет их в облачную преграду, затрудняющую продвижение противника.','Защита / преграда'],
+['Weather Egg','S','sorcery','Выпускает специальное погодное яйцо, которое раскрывается и создаёт подготовленное погодное явление.','Погодный снаряд'],
+['Thunder Breed Tempo','S','sorcery','Погодное яйцо создаёт грозовое облако над целью. Накопившийся заряд обрушивается на противника молнией.','Электричество / атака'],
+['Rain Spark','S','sorcery','Вызывает интенсивные осадки. Влага может размягчать материалы, чувствительные к воде, и мешать противнику.','Дождь / поддержка'],
+['Yukigumo','S','sorcery','Создаёт снежное облако. Для RP можно использовать локальный снегопад или снежную завесу; заморозка цели не гарантируется.','Снег / укрытие'],
+['Tornado Tempo — Sorcery','S','sorcery','Создаёт вращающийся поток воздуха, который способен захватить или отбросить нескольких противников.','Ветер / контроль'],
+['Shower Tempo','A','sorcery','Создаёт небольшое облако над пользователем, выпускающее поток воды. В основном бытовое применение.','Бытовая техника'],
+['Milky Road','A','sorcery','Создаёт дорожку из морских облаков, по которой можно перемещаться над водой и другими препятствиями.','Передвижение'],
+['Grow Up','A','zeus','Климатакт увеличивается в длину. Это изменение формы оружия, а не отдельная погодная атака.','Модификация оружия'],
+['Thunderbolt Tempo — Zeus','S','zeus','Зевс принимает форму грозового облака, накапливает заряд и выпускает молнию. Может корректировать направление атаки.','Зевс / электричество'],
+['Ninpo: Raitei','SS','zeus','Зевс собирает электричество и обрушивается на цель мощной молнией, поражая также ближайшую область.','Зевс / мощная атака'],
+['Zeus Breeze Tempo','SS','zeus','После поглощения погодных зарядов Зевс увеличивается и высвобождает значительно более мощный электрический разряд.','Зевс / усиление'],
+['Thunder Shark Tempo','SS','zeus','Зевс принимает форму огромной грозовой акулы и устремляется к цели, высвобождая электричество при атаке.','Зевс / преследование'],
+['Pouring Rain Tempo','SS','zeus','Зевс поглощает воду и выпускает её мощным потоком, заливая участок и помогая тушить огонь.','Зевс / вода']
+];
+const rankInfo={D:'Обыватель · 1–25 уровень',C:'Ученик · 25–75 уровень',B:'Продвинутый · 75–150 уровень',A:'Опытный · 150–300 уровень',S:'Эпический · 300–500 уровень',SS:'Легендарный · 500–750 уровень'};
+let selectedForm='all',selectedRank='all';
+const cards=document.getElementById('cards'),empty=document.getElementById('empty'),search=document.getElementById('search');
+function render(){const q=search.value.trim().toLowerCase();const found=techniques.filter(t=>(selectedForm==='all'||t[2]===selectedForm)&&(selectedRank==='all'||t[1]===selectedRank)&&(t[0]+' '+t[3]+' '+t[4]).toLowerCase().includes(q));cards.innerHTML=found.map(t=>`<article class="card"><div class="cardtop"><span class="rank ${t[1]}">РАНГ ${t[1]}</span><span class="tag">${({basic:'Обычный',perfect:'Perfect',sorcery:'Sorcery',zeus:'Зевс'})[t[2]]}</span></div><h3 class="name">${t[0]}</h3><p class="desc">${t[3]}</p><div class="meta">${rankInfo[t[1]]} · ${t[4]}</div></article>`).join('');empty.classList.toggle('hidden',found.length!==0);document.getElementById('resultCount').textContent=`Найдено: ${found.length}`;document.getElementById('listTitle').textContent=selectedRank==='all'?'Техники и способности':`Ранг ${selectedRank} — ${rankInfo[selectedRank]}`;document.getElementById('rankIntro').textContent=selectedRank==='all'?'Техники отсортированы по игровому рангу. Некоторые названия и эффекты адаптированы для ролевой системы.':`На этом уровне доступны перечисленные ниже техники. ${rankInfo[selectedRank]}.`;}
+document.querySelectorAll('.form').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.form').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedForm=b.dataset.form;render()}));
+document.querySelectorAll('.ranktab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ranktab').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedRank=b.dataset.rank;render()}));
+search.addEventListener('input',render);document.getElementById('reset').addEventListener('click',()=>{selectedForm='all';selectedRank='all';search.value='';document.querySelectorAll('.form,.ranktab').forEach(x=>x.classList.remove('active'));document.querySelector('[data-form="all"]').classList.add('active');document.querySelector('[data-rank="all"]').classList.add('active');render()});render();
+</script>
+</body></html>
